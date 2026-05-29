@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大南國小太陽能能源控制中心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="topbar" aria-label="主選單">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>大南國小能源控制中心</span>
+      </div>
+      <div class="nav-actions">
+        <button class="ghost-button" type="button" data-scroll-target="dashboard">資料總覽</button>
+        <button class="ghost-button" type="button" data-scroll-target="missions">遊戲入口</button>
+        <button class="ghost-button" type="button" data-scroll-target="quiz">知識搶分</button>
+      </div>
+    </nav>
+
+    <section class="dashboard-panel dashboard-shell" id="dashboard" aria-label="年度能源單一面板">
+      <div class="hero">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="campus">
+            <div class="building"></div>
+            <div class="solar-row">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">2025 學年度 / 實際營運資料模擬</p>
+          <h1>大南國小太陽能能源控制中心</h1>
+          <p class="hero-text">依據 2025-03 至 2026-03 月度資料，觀察發電量、PR、日照與溫度之間的關係，再把資料變成學生可以操作的能源任務。</p>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-scroll-target="monthly-panel">查看月度效能</button>
+            <button class="secondary-button" type="button" data-scroll-target="missions">開始能源任務</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+      <div class="section-heading dashboard-title">
+        <div>
+          <p class="eyebrow">Energy Dashboard</p>
+          <h2>年度能源單一面板</h2>
+        </div>
+        <span class="status-pill">2025-03 至 2026-03</span>
+      </div>
+
+      <div class="control-strip" aria-label="校園能源狀態">
+        <span><b>校園能源狀態</b> 正常監測</span>
+        <span><b>日照判讀</b> <strong id="solar-status">日照穩定</strong></span>
+        <span><b>設備效率</b> <strong id="pr-status">高效率</strong></span>
+        <span><b>資料來源</b> 大南國小 125.8 kWp</span>
+      </div>
+
+      <div class="kpi-grid" aria-label="年度核心指標">
+        <article class="metric-card">
+          <span>年度總發電量</span>
+          <strong id="total-energy">--</strong>
+          <small>kWh</small>
+          <em>發電總覽</em>
+        </article>
+        <article class="metric-card">
+          <span>平均 PR</span>
+          <strong id="average-pr">--</strong>
+          <small>Performance Ratio</small>
+          <em>效率穩定</em>
+        </article>
+        <article class="metric-card">
+          <span>最佳發電月</span>
+          <strong id="best-month">--</strong>
+          <small id="best-month-energy">--</small>
+          <em>發電高峰</em>
+        </article>
+        <article class="metric-card">
+          <span>系統容量</span>
+          <strong>125.8</strong>
+          <small>kWp</small>
+          <em>校園系統</em>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-block chart-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Monthly Energy</p>
+              <h2>月發電量趨勢</h2>
+            </div>
+            <span class="status-pill">kWh</span>
+          </div>
+          <div class="bar-chart" id="energy-chart" aria-label="月發電量長條圖"></div>
+        </article>
+
+        <article class="dashboard-block chart-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">System Health</p>
+              <h2>PR 效率軌跡</h2>
+            </div>
+            <span class="status-pill">%</span>
+          </div>
+          <svg class="line-chart" id="pr-chart" viewBox="0 0 760 260" role="img" aria-label="PR 趨勢圖"></svg>
+        </article>
+
+        <article class="dashboard-block month-panel" id="monthly-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Mission Intel</p>
+              <h2>月份詳情</h2>
+            </div>
+            <span class="status-pill" id="selected-month">--</span>
+          </div>
+          <div class="month-stats">
+            <div><span>發電量</span><strong id="detail-energy">--</strong></div>
+            <div><span>單位發電</span><strong id="detail-yield">--</strong></div>
+            <div><span>日照量</span><strong id="detail-irradiance">--</strong></div>
+            <div><span>平均溫度</span><strong id="detail-temp">--</strong></div>
+          </div>
+          <p class="insight" id="detail-note">請選擇月份查看系統解讀。</p>
+        </article>
+
+        <article class="dashboard-block learning-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Learning Radar</p>
+              <h2>資料觀察重點</h2>
+            </div>
+          </div>
+          <ul class="learning-list">
+            <li>日照越強，發電量通常越高，但 PR 不一定同步上升。</li>
+            <li>高溫、遮蔭、髒污與設備狀態都可能讓效率下降。</li>
+            <li>同時看發電量、PR、日照與溫度，才能判斷問題來源。</li>
+          </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <section class="mission-section" id="missions">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Game Gateway</p>
+          <h2>從 Dashboard 進入模擬遊戲</h2>
+        </div>
+      </div>
+      <div class="mission-grid">
+        <article class="mission-card">
+          <div class="mission-icon">01</div>
+          <h3>能源任務挑戰</h3>
+          <p>選擇代表月份，處理灰塵、溫度、活動用電與設備事件，目標是讓 PR 比真實月份更好。</p>
+          <button class="primary-button" type="button">建立任務關卡</button>
+        </article>
+        <article class="mission-card warm">
+          <div class="mission-icon">02</div>
+          <h3>綠能校園一週計畫</h3>
+          <p>用 7 天經營循環管理預算、儲能、節電與碳排，讓校園變成穩定的低碳基地。</p>
+          <button class="secondary-button" type="button" onclick="location.href='simulation.html'">開始模擬遊戲</button>
+        </article>
+        <article class="mission-card quiz-card">
+          <div class="mission-icon">03</div>
+          <h3>太陽能知識問答搶分</h3>
+          <p>快速連答太陽能觀念題，答對得分並累積連勝，答錯會顯示正確解釋。</p>
+          <button class="primary-button" type="button" data-scroll-target="quiz">開始搶分</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Solar Quiz</p>
+          <h2>太陽能知識問答搶分遊戲</h2>
+        </div>
+        <button class="ghost-button" type="button" id="restart-quiz">重新挑戰</button>
+      </div>
+
+      <div class="quiz-layout">
+        <article class="quiz-board" aria-label="太陽能知識問答">
+          <div class="quiz-progress">
+            <span id="quiz-step">第 1 題 / 6</span>
+            <span id="quiz-streak">連續答對 0 題</span>
+          </div>
+          <h3 id="quiz-question">題目載入中</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback">選一個答案開始搶分。</p>
+        </article>
+
+        <aside class="quiz-score-panel" aria-label="問答分數">
+          <div class="quiz-title-box">
+            <span>目前稱號</span>
+            <strong id="quiz-title">等待挑戰</strong>
+          </div>
+          <div class="score-ring">
+            <span>Score</span>
+            <strong id="quiz-score">0</strong>
+          </div>
+          <div class="quiz-stats">
+            <div><span>答對</span><strong id="quiz-correct">0</strong></div>
+            <div><span>剩餘</span><strong id="quiz-remaining">6</strong></div>
+            <div><span>加成</span><strong id="quiz-bonus">x1</strong></div>
+            <div><span>時間</span><strong id="quiz-time">60 秒</strong></div>
+          </div>
+          <button class="secondary-button" type="button" id="next-quiz" disabled>下一題</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="simulation-section" id="simulation">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">7 Days Simulation</p>
+          <h2>綠能校園一週計畫</h2>
+        </div>
+        <button class="ghost-button" type="button" id="restart-game">重新開始</button>
+      </div>
+
+      <div class="game-layout">
+        <article class="game-scene" aria-label="校園模擬場景">
+          <div class="game-sky" id="weather-visual">
+            <div class="game-sun"></div>
+            <div class="cloud cloud-a"></div>
+            <div class="cloud cloud-b"></div>
+            <div class="rain"></div>
+          </div>
+          <div class="school-yard">
+            <div class="school-building">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="game-panels" id="panel-field"></div>
+            <div class="battery-tower">
+              <span id="battery-fill"></span>
+            </div>
+          </div>
+          <div class="day-report" id="day-report">
+            選擇今天的行動，讓校園能源系統開始運轉。
+          </div>
+        </article>
+
+        <aside class="game-controls" aria-label="遊戲控制面板">
+          <div class="game-status">
+            <div>
+              <span>天數</span>
+              <strong id="game-day">第 1 天 / 7</strong>
+            </div>
+            <div>
+              <span>天氣</span>
+              <strong id="game-weather">晴天</strong>
+            </div>
+            <div>
+              <span>今日事件</span>
+              <strong id="game-event">晨間日照穩定</strong>
+            </div>
+          </div>
+
+          <div class="resource-grid" aria-label="資源狀態">
+            <div><span>預算</span><strong id="budget">$--</strong></div>
+            <div><span>電池</span><strong id="battery">--%</strong></div>
+            <div><span>效率</span><strong id="efficiency">--%</strong></div>
+            <div><span>滿意度</span><strong id="satisfaction">--%</strong></div>
+            <div><span>累積發電</span><strong id="total-generated">--</strong></div>
+            <div><span>累積減碳</span><strong id="carbon-saved">--</strong></div>
+          </div>
+
+          <div class="action-list" id="action-list" aria-label="每日行動"></div>
+        </aside>
+      </div>
+
+      <article class="result-panel" id="result-panel" hidden>
+        <div>
+          <p class="eyebrow">Final Score</p>
+          <h2 id="final-title">本週結算</h2>
+          <p id="final-summary"></p>
+        </div>
+        <div class="final-score" id="final-score">--</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="data/solar-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太陽能校園 7 日模擬</title>
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <main class="game-shell">
+    <nav class="game-topbar">
+      <a class="back-link" href="index.html">回 Dashboard</a>
+      <strong>太陽能校園 7 日模擬</strong>
+      <button class="small-button" type="button" id="reset-game">重新開始</button>
+    </nav>
+
+    <section class="intro-strip">
+      <div>
+        <p class="eyebrow">Energy Strategy Week</p>
+        <h1>經營一座會呼吸的太陽能校園</h1>
+        <p>每天依照天氣、用電需求與設備狀況做選擇。成功不只看發了多少電，也看可靠度、滿意度、節能任務與金幣控管。</p>
+        <small class="coin-rate">金幣換算：1 枚金幣 = NT$1,000，接近校園小型維修與教學採購的基本預算單位。</small>
+      </div>
+      <div class="mascot" aria-label="太陽能小隊吉祥物">
+        <span class="face"></span>
+        <span class="helmet"></span>
+      </div>
+      <p class="mascot-speech" id="nanami-tip">小南：今天先觀察天氣，再選一個最適合的能源策略吧。</p>
+    </section>
+
+    <section class="game-board">
+      <aside class="hud-panel">
+        <p class="eyebrow">Day Mission</p>
+        <h2>第 <span id="day-number">1</span> 天</h2>
+        <div class="day-track" id="day-track" aria-label="七日進度"></div>
+        <div class="weather-card" id="weather-card">
+          <span id="weather-icon">晴</span>
+          <strong id="weather-name">晴天</strong>
+          <small id="weather-effect">午間用電偏高</small>
+        </div>
+        <div class="event-card">
+          <span>每日事件</span>
+          <strong id="event-title">櫻晴日</strong>
+          <small id="event-text">日照穩定，適合衝發電。</small>
+        </div>
+        <div class="meters">
+          <label>金幣（目前可用經費） <span id="budget-label">🪙100 枚</span></label>
+          <meter id="budget-meter" min="0" max="120" value="100"></meter>
+          <label>電池（可支援陰雨天的儲能） <span id="battery-label">35%</span></label>
+          <meter id="battery-meter" min="0" max="100" value="35"></meter>
+          <label>設備健康（太陽能板與線路狀態） <span id="health-label">82%</span></label>
+          <meter id="health-meter" min="0" max="100" value="82"></meter>
+          <label>滿意度（師生對能源策略的接受度） <span id="satisfaction-label">86%</span></label>
+          <meter id="satisfaction-meter" min="0" max="100" value="86"></meter>
+          <label>可靠度（校園供電穩定程度） <span id="reliability-label">84%</span></label>
+          <meter id="reliability-meter" min="0" max="100" value="84"></meter>
+        </div>
+        <div class="warning-panel" id="warning-panel" aria-live="polite">目前資源穩定。</div>
+      </aside>
+
+      <section class="campus-stage" id="campus-stage" aria-label="校園模擬場景">
+        <div class="sky">
+          <div class="sun-or-cloud" id="sky-symbol"></div>
+          <div class="sakura sakura-a"></div>
+          <div class="sakura sakura-b"></div>
+          <div class="sakura sakura-c"></div>
+        </div>
+        <div class="school">
+          <div class="school-sign">大南能源小隊</div>
+          <div class="roof" id="roof-panels">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="building">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="field">
+          <div class="battery-tower" id="battery-tower">儲能</div>
+          <div class="tree"></div>
+          <div class="path"></div>
+        </div>
+      </section>
+
+      <aside class="result-panel">
+        <p class="eyebrow">Today Report</p>
+        <h2 id="report-title">準備開始</h2>
+        <p id="report-text">選擇今天的策略，觀察發電、需求、儲能與校園反應。連續達成每日任務會累積加成。</p>
+        <div class="mission-box">
+          <span>今日任務</span>
+          <strong id="daily-goal">供電率達 88%</strong>
+          <small id="streak-label">連續達標 0 天</small>
+        </div>
+        <div class="score-grid">
+          <div><span>總發電</span><strong id="total-generation">0</strong><small>kWh</small></div>
+          <div><span>節省電費</span><strong id="total-savings">🪙0.0 枚</strong><small>1 枚 = NT$1,000</small></div>
+          <div><span>減碳量</span><strong id="total-carbon">0</strong><small>kg</small></div>
+          <div><span>今日需求</span><strong id="today-demand">--</strong><small>kWh</small></div>
+          <div><span>社群支持</span><strong id="reputation-label">50</strong><small>分</small></div>
+          <div><span>任務徽章</span><strong id="badges-label">0</strong><small>枚</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="action-zone">
+      <button class="action-card" type="button" data-action="panel">
+        <em>Solar</em>
+        <strong>加裝太陽能板</strong>
+        <span>花費 🪙22，約 NT$22,000，提升發電但增加維護壓力。</span>
+      </button>
+      <button class="action-card" type="button" data-action="battery">
+        <em>Battery</em>
+        <strong>擴充儲能系統</strong>
+        <span>花費 🪙18，約 NT$18,000，讓陰雨天更穩定。</span>
+      </button>
+      <button class="action-card" type="button" data-action="saving">
+        <em>Saving</em>
+        <strong>推動節電挑戰</strong>
+        <span>不用花錢，降低需求，但滿意度會小幅下降。</span>
+      </button>
+      <button class="action-card" type="button" data-action="repair">
+        <em>Care</em>
+        <strong>巡檢與清潔</strong>
+        <span>花費 🪙14，約 NT$14,000，恢復設備健康與可靠度。</span>
+      </button>
+      <button class="action-card" type="button" data-action="education">
+        <em>Team</em>
+        <strong>能源教育活動</strong>
+        <span>花費 🪙10，約 NT$10,000，提升支持度與滿意度。</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>

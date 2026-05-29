@@ -1,0 +1,20 @@
+window.solarDashboardData = {
+  capacityKwp: 125.8,
+  period: "2025-03 至 2026-03",
+  school: "大南國小",
+  monthly: [
+    { month: "2025-03", energy: 13735, yield: 109.18, irradiance: 124.0, pr: 88.33, temp: 24.8, note: "PR 最高的月份，適合當作系統健康表現的基準。" },
+    { month: "2025-04", energy: 13462, yield: 106.93, irradiance: 130.5, pr: 81.94, temp: 27.1, note: "日照穩定，發電量與效率都維持在良好區間。" },
+    { month: "2025-05", energy: 15564, yield: 123.72, irradiance: 149.2, pr: 82.92, temp: 30.5, note: "年度最高發電量，強日照帶來高產能。" },
+    { month: "2025-06", energy: 12980, yield: 103.18, irradiance: 132.6, pr: 78.50, temp: 32.2, note: "溫度升高後效率略受影響，適合觀察熱損失。" },
+    { month: "2025-07", energy: 12694, yield: 100.91, irradiance: 129.7, pr: 78.70, temp: 33.4, note: "夏季高溫使 PR 沒有跟著日照同步上升。" },
+    { month: "2025-08", energy: 11942, yield: 94.93, irradiance: 127.8, pr: 77.10, temp: 33.0, note: "日照不差但 PR 偏低，是效率損失的代表案例。" },
+    { month: "2025-09", energy: 11628, yield: 92.43, irradiance: 117.4, pr: 79.60, temp: 31.2, note: "發電量下降，但效率比盛夏略回升。" },
+    { month: "2025-10", energy: 10474, yield: 83.26, irradiance: 104.3, pr: 80.40, temp: 29.0, note: "入秋後日照減少，發電量跟著下滑。" },
+    { month: "2025-11", energy: 8907, yield: 70.80, irradiance: 89.2, pr: 80.00, temp: 25.8, note: "年度最低發電量，主要受季節日照下降影響。" },
+    { month: "2025-12", energy: 9690, yield: 77.03, irradiance: 95.3, pr: 80.92, temp: 23.2, note: "日照偏低，但 PR 保持穩定，表示系統狀態尚可。" },
+    { month: "2026-01", energy: 10876, yield: 86.45, irradiance: 106.7, pr: 81.40, temp: 22.5, note: "冬季晴朗日增加，發電量回升。" },
+    { month: "2026-02", energy: 12127, yield: 96.40, irradiance: 119.8, pr: 80.47, temp: 24.0, note: "春季前段表現穩定，可作為任務挑戰的中等難度月份。" },
+    { month: "2026-03", energy: 9201, yield: 73.14, irradiance: 148.8, pr: 70.54, temp: 27.6, note: "PR 最低，雖然日照強，但效率明顯落後，適合做異常案例。" },
+  ],
+};
